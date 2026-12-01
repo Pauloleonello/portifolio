@@ -1,0 +1,325 @@
+@import url('https://googleapis.com');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-dark: #1f242d;
+    --bg-second: #323946;
+    --text-color: #ffffff;
+    --main-color: #a80000; /* Vermelho escuro do protótipo */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+span {
+    color: var(--main-color);
+}
+
+button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ==================== HEADER / HOME ==================== */
+header {
+    min-height: 100vh;
+    padding: 30px 9% 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: 
+        "logo nav"
+        "texto imagem"
+        "sociais imagem"
+        "cv imagem";
+    align-items: center;
+    column-gap: 40px;
+}
+
+#home {
+    grid-area: logo;
+    font-size: 1.6rem;
+    font-weight: 700;
+    cursor: default;
+}
+
+nav {
+    grid-area: nav;
+    display: flex;
+    justify-content: flex-end;
+    gap: 35px;
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a:first-child {
+    color: var(--main-color);
+}
+
+#homeEsquerda {
+    grid-area: texto;
+    align-self: end;
+    margin-top: 60px;
+}
+
+#homeEsquerda h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+#homeEsquerda h2 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+#homeEsquerda p {
+    font-size: 0.95rem;
+    color: #d1d1d1;
+    margin-top: 20px;
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+#homedireita {
+    grid-area: imagem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+}
+
+#homedireita img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+#homebotoes {
+    grid-area: sociais;
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#homebotoes img {
+    width: 38px;
+    height: 38px;
+}
+
+#homebotoesbaixo {
+    grid-area: cv;
+    margin-top: 20px;
+}
+
+#homebotoesbaixo img {
+    height: 42px;
+    width: auto;
+}
+
+/* ==================== SEÇÃO SOBRE ==================== */
+#sobre {
+    background-color: var(--bg-second);
+    padding: 90px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+}
+
+#sobreimgesquerda {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+#sobreimgesquerda img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+}
+
+#sobreesquerda {
+    flex: 1.2;
+}
+
+#sobreesquerda h2 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+#sobreesquerda h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 8px 0 20px;
+}
+
+#sobreesquerda p {
+    font-size: 0.95rem;
+    color: #d1d1d1;
+    line-height: 1.6;
+    max-width: 550px;
+}
+
+/* ==================== SEÇÃO SERVIÇOS ==================== */
+#servicos {
+    background-color: var(--bg-dark);
+    padding: 100px 9%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#servicoscards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* Imagem principal do card */
+.card > img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Posiciona o botão "Saiba mais" sobre a base do card exportado */
+.card button {
+    position: absolute;
+    bottom: 22px;
+}
+
+.card button img {
+    height: 36px;
+    width: auto;
+}
+
+/* ==================== SEÇÃO PROJETOS ==================== */
+#projetos {
+    background-color: var(--bg-second);
+    padding: 90px 9% 110px;
+    text-align: center;
+}
+
+#projetos h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+#cardscima,
+#cardsbaixo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+#cardscima img,
+#cardsbaixo img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+#cardscima img:hover,
+#cardsbaixo img:hover {
+    transform: scale(1.03);
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+    background-color: var(--bg-dark);
+    padding: 25px 9%;
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #d1d1d1;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 992px) {
+    header {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "logo"
+            "nav"
+            "texto"
+            "sociais"
+            "cv"
+            "imagem";
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    #homeEsquerda p {
+        margin: 20px auto 0;
+    }
+
+    #homebotoes, #homebotoesbaixo {
+        justify-content: center;
+    }
+
+    #sobre {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    #servicoscards,
+    #cardscima,
+    #cardsbaixo {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
